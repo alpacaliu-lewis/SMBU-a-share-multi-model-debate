@@ -29,8 +29,8 @@ The hybrid rule led both alternatives in each period for this portfolio. Removin
 Python 3.10 or later is sufficient for the core analysis. No API key, original articles, paid service or third-party Python package is required.
 
 ```bash
-git clone https://github.com/alpacaliu-lewis/a-share-multi-model-debate.git
-cd a-share-multi-model-debate
+git clone https://github.com/alpacaliu-lewis/SMBU-a-share-multi-model-debate.git
+cd SMBU-a-share-multi-model-debate
 python -m tone.replay
 python -m unittest discover -v
 ```

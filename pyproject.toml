@@ -1,5 +1,5 @@
 [project]
-name = "a-share-multi-model-debate"
+name = "SMBU-a-share-multi-model-debate"
 version = "1.0.0"
 description = "Offline replication of a three-model A-share news forecast audit"
 requires-python = ">=3.10"
