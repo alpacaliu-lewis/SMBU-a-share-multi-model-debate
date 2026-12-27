@@ -1,0 +1,25 @@
+name: Reproduce study
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce core results without external libraries
+        run: |
+          python -m tone.replay
+          for f in table9 one_per_side accuracy; do diff -u "results/$f.csv" "outputs/$f.csv"; done
+      - name: Validate paired reviews and uncertainty estimates
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -v
+          python -m tone.verify_graph
+          python -m tone.robustness
+          diff -u results/robustness.csv outputs/robustness.csv
